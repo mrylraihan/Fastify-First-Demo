@@ -3,18 +3,20 @@ const items = require('../items');
 // Options for get all items
 // this allows you to define the schema for the response, which is used for validation and serialization
 // In express this is like the chained .select statements on the route handler that allow you to omit certain fields from the response
+const ItemSchema = {
+    type: 'object',
+    properties: {
+        id: { type: 'number' },
+        name: { type: 'string' }
+    }
+}
+
 const getItemsOpts = {
     schema: {
         response: {
             200: {
                 type: 'array',
-                items: {
-                    type: 'object',
-                    properties: {
-                        // id: { type: 'number' },
-                        name: { type: 'string' }
-                    }
-                }
+                items: ItemSchema
             }
         }
     }   
@@ -22,13 +24,7 @@ const getItemsOpts = {
 const getItemOpt = {
     schema: {
         response: {
-            200: {
-                    type: 'object',
-                    properties: {
-                        // id: { type: 'number' },
-                        name: { type: 'string' }
-                    }
-                }
+            200: ItemSchema
         }
     }   
 }
